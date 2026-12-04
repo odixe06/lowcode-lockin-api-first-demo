@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "started_at_utc": "2026-12-04T20:20:19.415657+00:00",
+  "steps": [
+    {
+      "name": "UI A and UI B HTML accessible",
+      "passed": true,
+      "evidence": {
+        "api": "http://127.0.0.1:39541",
+        "ui_a": "http://127.0.0.1:35433"
+      }
+    },
+    {
+      "name": "Create through real Node-RED proxy",
+      "passed": true,
+      "evidence": {
+        "status": 201,
+        "row": {
+          "id": "82ed48df-8b0a-4e13-93f8-5e9c4c12c5ec",
+          "title": "Yêu cầu từ UI A",
+          "status": "open",
+          "created_at": "2026-12-04T20:20:21.020322+00:00"
+        }
+      }
+    },
+    {
+      "name": "UI A and API share data",
+      "passed": true,
+      "evidence": [
+        {
+          "id": "82ed48df-8b0a-4e13-93f8-5e9c4c12c5ec",
+          "title": "Yêu cầu từ UI A",
+          "status": "open",
+          "created_at": "2026-12-04T20:20:21.020322+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Validation survives proxy",
+      "passed": true,
+      "evidence": {
+        "error": "title must contain 1..120 characters"
+      }
+    },
+    {
+      "name": "UI A stopped and old records retained",
+      "passed": true,
+      "evidence": [
+        {
+          "id": "82ed48df-8b0a-4e13-93f8-5e9c4c12c5ec",
+          "title": "Yêu cầu từ UI A",
+          "status": "open",
+          "created_at": "2026-12-04T20:20:21.020322+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Continue after UI A stop",
+      "passed": true,
+      "evidence": [
+        {
+          "id": "82ed48df-8b0a-4e13-93f8-5e9c4c12c5ec",
+          "title": "Yêu cầu từ UI A",
+          "status": "open",
+          "created_at": "2026-12-04T20:20:21.020322+00:00"
+        },
+        {
+          "id": "f43fe1b6-cc68-41a5-a429-cdc1d658b9ca",
+          "title": "Tạo tiếp qua đường API của UI B",
+          "status": "open",
+          "created_at": "2026-12-04T20:20:21.072273+00:00"
+        }
+      ]
+    },
+    {
+      "name": "SQLite survives API restart",
+      "passed": true,
+      "evidence": [
+        {
+          "id": "82ed48df-8b0a-4e13-93f8-5e9c4c12c5ec",
+          "title": "Yêu cầu từ UI A",
+          "status": "open",
+          "created_at": "2026-12-04T20:20:21.020322+00:00"
+        },
+        {
+          "id": "f43fe1b6-cc68-41a5-a429-cdc1d658b9ca",
+          "title": "Tạo tiếp qua đường API của UI B",
+          "status": "open",
+          "created_at": "2026-12-04T20:20:21.072273+00:00"
+        }
+      ]
+    },
+    {
+      "name": "SQLite backup contains both rows",
+      "passed": true,
+      "evidence": "tickets-backup.db"
+    }
+  ],
+  "versions": {
+    "python": "3.12.16",
+    "node": "v24.22.3",
+    "node_red": "4.1.0"
+  },
+  "files": {
+    "api/server.py": "ebf71b32210e8005100d7fde8cd488bad086ca2503e73b081e8b76d63e57c39c",
+    "nodered/flows.json": "9aa922e2b287ed22551468dfb43a787257c480a64748c276b5690a67437c02d5",
+    "ui/index.html": "62a42691b57a88f24d037f2ebe4b5582ba52f2af655275f79af23d431b4d7161",
+    "openapi.json": "97818b35d22eb3a3f275b333e871f4cc6487d85193a820258f1980b71869b88d"
+  },
+  "elapsed_seconds": 1.828,
+  "scope": "Real HTTP and persistence. Browser interaction, authentication and authorization are separate manual checks."
+}

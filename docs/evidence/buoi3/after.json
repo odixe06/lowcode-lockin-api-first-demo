@@ -1,0 +1,14 @@
+[
+  {
+    "id": "82ed48df-8b0a-4e13-93f8-5e9c4c12c5ec",
+    "title": "Yêu cầu từ UI A",
+    "status": "open",
+    "created_at": "2026-12-04T20:20:21.020322+00:00"
+  },
+  {
+    "id": "f43fe1b6-cc68-41a5-a429-cdc1d658b9ca",
+    "title": "Tạo tiếp qua đường API của UI B",
+    "status": "open",
+    "created_at": "2026-12-04T20:20:21.072273+00:00"
+  }
+]

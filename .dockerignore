@@ -1,0 +1,6 @@
+.git
+.local
+.runtime
+evidence
+__pycache__
+*.db
