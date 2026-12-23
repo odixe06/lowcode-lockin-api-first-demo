@@ -1,11 +1,20 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><title>Yêu cầu hỗ trợ</title>
-<style>body{font:20px system-ui;max-width:850px;margin:60px auto;padding:20px;color:#243746;background:#f7f4ee}button,input{font:inherit;padding:10px}input{width:60%}li{margin:16px 0}code{font-size:14px}</style>
-<h1>UI B: yêu cầu hỗ trợ</h1><p>Giao diện thay thế gọi cùng API. Dữ liệu và nghiệp vụ nằm ngoài Node-RED.</p>
-<form id="form"><input id="title" required maxlength="120" placeholder="Nội dung yêu cầu"><button>Tạo yêu cầu</button></form>
-<p id="message" role="status"></p><button id="reload">Tải lại</button><ul id="list"></ul><a href="/export">Xuất JSON</a>
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Yêu cầu hỗ trợ - UI B</title>
+<style>
+body{font:18px system-ui;margin:0;color:#17324d;background:#eef4f8}
+header{background:#17324d;color:#fff;padding:20px 40px}h1{margin:0;font-size:28px}header p{margin:6px 0 0}
+main{max-width:1050px;margin:28px auto;padding:0 20px}form{display:flex;gap:10px}
+input{flex:1}button,input{font:inherit;padding:10px;border:1px solid #9bb3c7;border-radius:6px}button{background:#1d6fa5;color:#fff;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:#fff;margin:16px 0}th,td{text-align:left;padding:10px;border-bottom:1px solid #d5e1ea}td.id{font:14px monospace}
+</style>
+<header><h1>UI B: yêu cầu hỗ trợ</h1><p>Trang HTML độc lập, gọi thẳng Python API, không đi qua Node-RED.</p></header>
+<main><form id="form"><input id="title" required maxlength="120" placeholder="Nội dung yêu cầu"><button>Tạo yêu cầu</button></form>
+<p id="message" role="status"></p>
+<table><thead><tr><th>Nội dung</th><th>Trạng thái</th><th>ID</th></tr></thead><tbody id="list"></tbody></table>
+<button id="reload">Tải lại</button> <a href="/export">Xuất JSON</a></main>
 <script>
 const list=document.getElementById('list'), message=document.getElementById('message');
-async function refresh(){const r=await fetch('/tickets');const data=await r.json();list.replaceChildren();for(const t of data){const li=document.createElement('li');li.textContent=t.title+' • '+t.status+' • '+t.id;list.append(li);}}
-document.getElementById('form').onsubmit=async e=>{e.preventDefault();try{const r=await fetch('/tickets',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:document.getElementById('title').value})});const data=await r.json();message.textContent=r.ok?'Đã tạo '+data.id:data.error;if(r.ok){e.target.reset();await refresh();}}catch(err){message.textContent='Không kết nối được API';}};
-document.getElementById('reload').onclick=()=>refresh().catch(()=>message.textContent='Không kết nối được API');refresh().catch(()=>message.textContent='Không kết nối được API');
+const offline=()=>message.textContent='Không kết nối được API';
+async function refresh(){const data=await (await fetch('/tickets')).json();list.replaceChildren();for(const t of data){const tr=document.createElement('tr');for(const [text,cls] of [[t.title,''],[t.status,''],[t.id,'id']]){const td=document.createElement('td');td.textContent=text;td.className=cls;tr.append(td);}list.append(tr);}}
+document.getElementById('form').onsubmit=async e=>{e.preventDefault();try{const r=await fetch('/tickets',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:document.getElementById('title').value})});const data=await r.json();message.textContent=r.ok?'Đã tạo '+data.id:data.error;if(r.ok){e.target.reset();await refresh();}}catch(err){offline();}};
+document.getElementById('reload').onclick=()=>refresh().catch(offline);refresh().catch(offline);
 </script></html>

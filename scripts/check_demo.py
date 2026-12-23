@@ -52,6 +52,10 @@ def run(out, binary):
             with sqlite3.connect(tmp/'tickets.db') as source, sqlite3.connect(out/'tickets-backup.db') as backup:
                 source.backup(backup)
             record('SQLite backup contains both rows', sqlite3.connect(out/'tickets-backup.db').execute('SELECT count(*) FROM tickets').fetchone()[0] == 2, 'tickets-backup.db')
+            ui = start_node_red(binary, tmp/'ui-a', ui_port, log_path=out/'ui-a.log', env={'API_URL': base})
+            processes.append(ui)
+            wait_http(ui_base, '/demo', ui)
+            record('Rollback: UI A reads tickets created after cutover', http(ui_base,'/proxy/tickets')[1] == after, after)
             report['passed'] = True
     finally:
         for process in reversed(processes):

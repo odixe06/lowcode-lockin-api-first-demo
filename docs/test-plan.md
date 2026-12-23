@@ -14,6 +14,7 @@ Dữ liệu test chỉ là ticket giả. Test tự động khởi động runtim
 6. POST trên đường API B tạo tiếp ticket. Lưu `after.json`, mọi trường của ticket cũ giữ nguyên.
 7. Restart API trên cùng SQLite. GET export bằng after.json.
 8. Tạo SQLite backup và kiểm tra số hàng. Đối chiếu logical record trước khi dùng backup cho phục hồi.
+9. Bật lại UI A. A phải đọc được cả ticket tạo trong lúc nó tắt.
 
 Chạy `python3 scripts/check_demo.py`. Report chỉ PASS khi mọi bước đều đạt. Hai unit test ở test_api.py kiểm tra thêm validation, Unicode, export và persistence.
 

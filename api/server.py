@@ -3,6 +3,7 @@ import argparse
 import json
 import sqlite3
 import uuid
+from contextlib import closing
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -32,7 +33,7 @@ def make_handler(db_path):
             if route == "/":
                 return self.send(200, (ROOT / "ui/index.html").read_bytes(), "text/html; charset=utf-8")
             if route in ("/tickets", "/export"):
-                with connect(db_path) as db:
+                with closing(connect(db_path)) as db:
                     rows = [dict(r) for r in db.execute("SELECT * FROM tickets ORDER BY created_at, id")]
                 return self.send(200, rows)
             if route == "/openapi.json":
@@ -54,7 +55,7 @@ def make_handler(db_path):
             except (ValueError, UnicodeError) as error:
                 return self.send(400, {"error": str(error)})
             row = dict(id=str(uuid.uuid4()), title=title.strip(), status="open", created_at=datetime.now(timezone.utc).isoformat())
-            with connect(db_path) as db:
+            with closing(connect(db_path)) as db:
                 db.execute("INSERT INTO tickets VALUES (:id,:title,:status,:created_at)", row)
                 db.commit()
             return self.send(201, row)

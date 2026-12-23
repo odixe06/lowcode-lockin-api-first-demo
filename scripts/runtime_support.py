@@ -31,11 +31,11 @@ def free_port():
         sock.bind(('127.0.0.1', 0))
         return sock.getsockname()[1]
 
-def http(base, route, data=NO_BODY, headers=None):
+def http(base, route, data=NO_BODY, headers=None, timeout=5):
     body = None if data is NO_BODY else json.dumps(data, allow_nan=False).encode()
     request = Request(base.rstrip('/') + route, body, {'Content-Type': 'application/json', **(headers or {})})
     try:
-        response = urlopen(request, timeout=5)
+        response = urlopen(request, timeout=timeout)
     except HTTPError as error:
         response = error
     with response:
@@ -82,7 +82,7 @@ class Process:
         self.log_path = Path(log_path)
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
         self.log = self.log_path.open('ab')
-        self.proc = subprocess.Popen([str(x) for x in command], cwd=ROOT, env={**os.environ, **(env or {})}, stdout=self.log, stderr=subprocess.STDOUT)
+        self.proc = subprocess.Popen([str(x) for x in command], cwd=ROOT, env={**os.environ, **(env or {})}, stdin=subprocess.DEVNULL, stdout=self.log, stderr=subprocess.STDOUT)
 
     def stop(self):
         if self.proc.poll() is None:
@@ -105,7 +105,8 @@ def start_node_red(bin_path, state, port, flow=None, policy=None, env=None, log_
             write_json(flow_path, [])
     settings = {
         'uiHost': '127.0.0.1', 'uiPort': port, 'flowFile': str(flow_path),
-        'credentialSecret': False, 'editorTheme': {'projects': {'enabled': False}},
+        'credentialSecret': False, 'editorTheme': {'projects': {'enabled': False}, 'tours': False},
+        'telemetry': {'enabled': False, 'updateNotification': False},
     }
     config = 'module.exports = ' + json.dumps(settings)
     if policy:

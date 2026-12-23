@@ -12,6 +12,15 @@ flowchart TD
  C --> D["SQLite tickets"]
 ```
 
+## Trình diễn
+
+```bash
+./demo/chuan_bi.sh
+python3 demo/chay_demo.py
+```
+
+Lời nói, thao tác và câu hỏi thường gặp nằm trong [kịch bản demo](demo/KICH_BAN.md). Bản quay sẵn: [demo/demo.mp4](demo/demo.mp4).
+
 ## Chuẩn bị môi trường
 
 Python 3.10 trở lên có module sqlite3, Node.js và npm đủ chạy Node-RED 4.1.0. Python chỉ dùng standard library, không cần pip install. Môi trường đã kiểm tra dùng Python 3.12.16, Node.js 24.22.3 và Node-RED 4.1.0. Docker là một lựa chọn chạy khác.
@@ -62,9 +71,9 @@ Kết quả HTTP 201 chứa đầy đủ bốn trường của ticket. Title r�
 python3 scripts/check_demo.py
 ```
 
-Script tự khởi động Python API và Node-RED ở port tạm, tạo qua proxy A, đối chiếu bản ghi, kiểm tra input sai, dừng A, tạo tiếp qua đường API của B, restart API và kiểm tra SQLite. Nó lưu `report.json`, `before.json`, `after.json`, log và SQLite backup trong một thư mục mới dưới `evidence`.
+Script tự khởi động Python API và Node-RED ở port tạm, tạo qua proxy A, đối chiếu bản ghi, kiểm tra input sai, dừng A, tạo tiếp qua đường API của B, restart API, kiểm tra SQLite, rồi bật lại UI A để xác nhận rollback. Nó lưu `report.json`, `before.json`, `after.json`, log và SQLite backup trong một thư mục mới dưới `evidence`.
 
-Không coi test HTTP là test click browser. Cần tự thao tác hai form và chụp màn hình theo [test plan](docs/test-plan.md).
+Không coi test HTTP là test click browser. Thao tác trên hai form được ghi trong [báo cáo buổi 4](docs/buoi4-checks.md).
 
 ## Chạy bằng Docker Compose
 
@@ -87,5 +96,6 @@ Sau khi dừng UI A, mở UI B để đọc ticket cũ và tạo ticket mới. K
 - [Test plan và bằng chứng](docs/test-plan.md)
 - [Migration và rollback](docs/migration.md)
 - [Báo cáo kiểm tra buổi 3](docs/buoi3-checks.md)
+- [Báo cáo kiểm tra buổi 4](docs/buoi4-checks.md)
 
 Kết luận có thể kiểm chứng: thay UI trong phạm vi tạo và đọc ticket, giữ ID, nội dung và validation. Chưa chứng minh migration cả hệ thống doanh nghiệp, identity hoặc workflow. SQLite vẫn cần quản trị và có giới hạn riêng. Python API và UI B vẫn cần bảo trì.
