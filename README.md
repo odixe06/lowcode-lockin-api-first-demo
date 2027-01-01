@@ -16,10 +16,9 @@ flowchart TD
 
 ```bash
 ./demo/chuan_bi.sh
-python3 demo/chay_demo.py
 ```
 
-Lời nói, thao tác và câu hỏi thường gặp nằm trong [kịch bản demo](demo/KICH_BAN.md). Bản quay sẵn: [demo/demo.mp4](demo/demo.mp4).
+Sau đó gõ từng lệnh theo [kịch bản demo](demo/KICH_BAN.md), trong đó có cả lời nói và câu hỏi thường gặp. Bản quay sẵn: [demo/demo.mp4](demo/demo.mp4). Bản demo cũ chạy bằng một script nằm ở [.archive/demo-20261223](.archive/demo-20261223/KICH_BAN.md).
 
 ## Chuẩn bị môi trường
 

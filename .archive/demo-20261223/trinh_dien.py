@@ -10,7 +10,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT)]
 COLOR = sys.stdout.isatty() and 'NO_COLOR' not in os.environ
 
